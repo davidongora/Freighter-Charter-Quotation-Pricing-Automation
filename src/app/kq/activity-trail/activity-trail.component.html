@@ -1,0 +1,63 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Workspace</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+          Activity &amp; Audit Trail
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Immutable record of who did what across requests, cost inputs, pricing and quotations — for accountability and traceability.
+        </p>
+      </div>
+    </div>
+
+    <input
+      type="search"
+      [(ngModel)]="search"
+      placeholder="Search by user, action or record…"
+      class="w-full lg:w-96 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+    />
+
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[960px]">
+          <thead>
+            <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+              <th class="py-3 pr-4">Timestamp</th>
+              <th class="py-3 pr-4">User</th>
+              <th class="py-3 pr-4">Action</th>
+              <th class="py-3 pr-4">Record</th>
+              <th class="py-3 pr-4">Previous</th>
+              <th class="py-3 pr-4">New Value</th>
+              <th class="py-3">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of filtered; track e.time + e.action) {
+              <tr class="border-b border-light-outline-variant/50 hover:bg-light-surface-container transition-colors">
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">{{ e.time }}</td>
+                <td class="py-3 pr-4 font-body text-body-md text-light-primary">{{ e.user }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface">{{ e.action }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface">{{ e.record }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface-variant">{{ e.prev }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface">{{ e.next }}</td>
+                <td class="py-3 font-mono text-mono-sm text-light-on-surface-variant">{{ e.ip }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="py-10 text-center font-body text-body-md text-light-on-surface-variant">
+                  No audit entries match your search.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 font-body text-body-sm text-light-on-surface-variant">
+        Audit records are append-only and retained per KQ records-management policy. Exports are available to Compliance via the reporting
+        service.
+      </p>
+    </section>
+  </div>
+</div>

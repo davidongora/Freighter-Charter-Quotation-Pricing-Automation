@@ -1,0 +1,128 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Workspace</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">My Settings</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Profile, password, notification preferences and access information.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Profile -->
+      <section class="lg:col-span-7 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Profile</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface">Full Name</span>
+            <input
+              type="text"
+              [(ngModel)]="profile.name"
+              class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+            />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface">Work Email</span>
+            <input
+              type="email"
+              [(ngModel)]="profile.email"
+              class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+            />
+          </label>
+        </div>
+        <dl class="grid grid-cols-2 gap-4 font-body text-body-sm">
+          <div>
+            <dt class="text-light-on-surface-variant">Role</dt>
+            <dd class="text-light-on-surface">{{ profile.role }}</dd>
+          </div>
+          <div>
+            <dt class="text-light-on-surface-variant">Team</dt>
+            <dd class="text-light-on-surface">{{ profile.team }}</dd>
+          </div>
+          <div>
+            <dt class="text-light-on-surface-variant">Access Level</dt>
+            <dd class="text-light-on-surface">Charter Officer — costing &amp; draft quotes</dd>
+          </div>
+          <div>
+            <dt class="text-light-on-surface-variant">Approvals</dt>
+            <dd class="text-light-on-surface">Up to 15% margin floor</dd>
+          </div>
+        </dl>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Role and approval authority are managed by the Charter Manager — contact them for changes.
+        </p>
+      </section>
+
+      <!-- Password -->
+      <section class="lg:col-span-5 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Change Password</h2>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface">Current Password</span>
+          <input
+            type="password"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface">New Password</span>
+          <input
+            type="password"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-light-on-surface">Confirm New Password</span>
+          <input
+            type="password"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+        </label>
+        <button
+          type="button"
+          class="self-start px-5 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors"
+        >
+          Update Password
+        </button>
+      </section>
+
+      <!-- Notification prefs -->
+      <section class="lg:col-span-12 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">
+          Notification Preferences
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-center justify-between p-3 rounded-md bg-light-surface border border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface">Quote approval requests</span>
+            <input type="checkbox" [(ngModel)]="prefs.approvalAlerts" class="w-4 h-4 accent-[#C8102E]" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-md bg-light-surface border border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface">New charter requests</span>
+            <input type="checkbox" [(ngModel)]="prefs.quoteAlerts" class="w-4 h-4 accent-[#C8102E]" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-md bg-light-surface border border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface">Stale / missing cost inputs</span>
+            <input type="checkbox" [(ngModel)]="prefs.costStaleAlerts" class="w-4 h-4 accent-[#C8102E]" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-md bg-light-surface border border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface">Weekly performance digest</span>
+            <input type="checkbox" [(ngModel)]="prefs.weeklyDigest" class="w-4 h-4 accent-[#C8102E]" />
+          </label>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            (click)="save()"
+            class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+          >
+            Save Preferences
+          </button>
+          @if (saved) {
+            <span class="font-body text-body-sm text-success">Preferences saved.</span>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

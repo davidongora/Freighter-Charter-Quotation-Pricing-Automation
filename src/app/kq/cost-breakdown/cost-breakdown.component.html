@@ -1,0 +1,136 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <div class="flex items-center gap-3">
+          <a routerLink="/requests/CR-2026-0142" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
+            ← Request Details
+          </a>
+          <span class="font-mono text-mono-sm text-light-primary">{{ requestId }}</span>
+        </div>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+          Cost Breakdown — NBO → LHR
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Automatically consolidated from Cost Inputs as at 09 Dec 2026, 06:00 EAT. System-calculated values are locked; manual adjustments
+          require authorisation.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <button
+          type="button"
+          class="px-5 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors"
+        >
+          Request Adjustment
+        </button>
+        <a
+          routerLink="/pricing-simulator"
+          class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+        >
+          Open Pricing Simulator
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Breakdown table -->
+      <section class="lg:col-span-8 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <header class="flex items-center justify-between border-b border-light-outline-variant pb-3 mb-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Estimated Operating Cost</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">B787-8 Freighter • 38.5 t • Direct routing</span>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+                <th class="py-2 pr-4">Component</th>
+                <th class="py-2 pr-4">Basis</th>
+                <th class="py-2 pr-4">Source</th>
+                <th class="py-2 text-right">Amount (USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (i of items; track i.cat) {
+                <tr class="border-b border-light-outline-variant/50">
+                  <td class="py-3 pr-4">
+                    <span class="font-body text-body-md text-light-on-surface">{{ i.cat }}</span>
+                    @if (i.manual) {
+                      <span class="ml-2 px-2 py-0.5 rounded-full font-label text-label-sm bg-warning/15 text-warning">Adjusted</span>
+                    }
+                  </td>
+                  <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.detail }}</td>
+                  <td class="py-3 pr-4">
+                    @if (i.manual) {
+                      <span class="font-body text-body-sm text-warning">Manual — Finance</span>
+                    } @else {
+                      <span class="font-body text-body-sm text-success">System</span>
+                    }
+                  </td>
+                  <td class="py-3 text-right font-mono text-mono-sm text-light-on-surface tabular-nums">{{ fmt(i.amount) }}</td>
+                </tr>
+              }
+              <tr class="bg-light-surface-container">
+                <td colspan="3" class="py-4 pr-4 font-headline text-title-md text-light-on-surface">Total Estimated Cost</td>
+                <td class="py-4 text-right font-display text-title-lg text-light-primary tabular-nums">{{ fmt(totalCost) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 font-body text-body-sm text-light-on-surface-variant">
+          Missing cost inputs: none for this route. 1 manual adjustment on record — see Activity &amp; Audit Trail.
+        </p>
+      </section>
+
+      <!-- Assumptions -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Costing Assumptions</h2>
+          <dl class="flex flex-col gap-2 font-body text-body-sm">
+            <div class="flex justify-between">
+              <dt class="text-light-on-surface-variant">Aircraft</dt>
+              <dd class="text-light-on-surface">B787-8 Freighter</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-light-on-surface-variant">Block time</dt>
+              <dd class="text-light-on-surface">8h 45m × 2 (RT equiv.)</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-light-on-surface-variant">Fuel burn</dt>
+              <dd class="text-light-on-surface">38,500 kg @ USD 2.82/kg</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-light-on-surface-variant">Payload factor</dt>
+              <dd class="text-light-on-surface">85.6% of structural</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-light-on-surface-variant">Positioning</dt>
+              <dd class="text-light-on-surface">Included (HKG rotation)</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-light-on-surface-variant">Risk allowance</dt>
+              <dd class="text-light-on-surface">5% contingency</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Data Freshness</h2>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+            <li class="flex justify-between">
+              <span>Jet A-1 price feed</span>
+              <span class="text-success">Live · 06:00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>LHR handling contract</span>
+              <span class="text-warning">Review due</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Airport charges 2027</span>
+              <span class="text-success">Effective Jan</span>
+            </li>
+          </ul>
+          <a routerLink="/cost-inputs" class="font-label text-label-sm text-light-primary hover:underline mt-1">Manage cost inputs →</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>

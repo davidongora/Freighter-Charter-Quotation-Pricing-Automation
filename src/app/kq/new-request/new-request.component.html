@@ -1,0 +1,257 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Charter Management</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">New Charter Request</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Register a customer enquiry manually or record a request received via email, phone or partner channel.
+        </p>
+      </div>
+      <a
+        routerLink="/charter-requests"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors"
+      >
+        ← Back to inbox
+      </a>
+    </div>
+
+    @if (submitted) {
+      <div class="p-6 rounded-lg bg-success/10 border border-success/30 flex flex-col gap-2">
+        <h2 class="font-headline text-title-lg text-success">Request registered</h2>
+        <p class="font-body text-body-md text-light-on-surface">
+          Charter request
+          <span class="font-mono">CR-2026-0143</span>
+          has been created and routed to the charter team queue. Operational assessment will begin automatically.
+        </p>
+        <div class="flex gap-3 mt-2">
+          <a
+            routerLink="/requests/CR-2026-0143"
+            class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg"
+          >
+            Open Request
+          </a>
+          <a
+            routerLink="/charter-requests"
+            class="px-5 py-2 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface"
+          >
+            Back to inbox
+          </a>
+        </div>
+      </div>
+    } @else {
+      <form (ngSubmit)="submit()" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Customer -->
+        <section
+          class="lg:col-span-7 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5"
+        >
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">1. Customer Details</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-lg text-light-on-surface">Company Name *</span>
+              <input
+                type="text"
+                required
+                [(ngModel)]="request.customer"
+                name="customer"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+                placeholder="e.g. Maersk Air Cargo"
+              />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Contact Person</span>
+              <input
+                type="text"
+                [(ngModel)]="request.contact"
+                name="contact"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Email</span>
+              <input
+                type="email"
+                [(ngModel)]="request.email"
+                name="email"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Telephone</span>
+              <input
+                type="tel"
+                [(ngModel)]="request.phone"
+                name="phone"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              />
+            </label>
+          </div>
+        </section>
+
+        <!-- Route & Cargo -->
+        <section
+          class="lg:col-span-7 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5"
+        >
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">
+            2. Route &amp; Schedule
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Origin</span>
+              <select
+                [(ngModel)]="request.origin"
+                name="origin"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              >
+                <option>NBO</option>
+                <option>JNB</option>
+                <option>DXB</option>
+                <option>ADD</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Destination *</span>
+              <select
+                required
+                [(ngModel)]="request.destination"
+                name="destination"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              >
+                <option value="">Select…</option>
+                <option>LHR</option>
+                <option>AMS</option>
+                <option>FRA</option>
+                <option>CDG</option>
+                <option>DXB</option>
+                <option>HKG</option>
+                <option>BOM</option>
+                <option>LOS</option>
+                <option>NRT</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Departure Date *</span>
+              <input
+                type="date"
+                required
+                [(ngModel)]="request.departureDate"
+                name="departureDate"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              />
+            </label>
+          </div>
+        </section>
+
+        <!-- Cargo -->
+        <section
+          class="lg:col-span-7 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5"
+        >
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">
+            3. Cargo &amp; Handling
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Commodity Type</span>
+              <select
+                [(ngModel)]="request.commodity"
+                name="commodity"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              >
+                <option value="">Select…</option>
+                <option>General Cargo</option>
+                <option>Perishables</option>
+                <option>Pharmaceuticals</option>
+                <option>Electronics / CEIV</option>
+                <option>Automotive</option>
+                <option>Industrial</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Total Weight (kg) *</span>
+              <input
+                type="number"
+                min="0"
+                required
+                [(ngModel)]="request.weight"
+                name="weight"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+                placeholder="e.g. 38500"
+              />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-light-on-surface">Number of Pieces</span>
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="request.pieces"
+                name="pieces"
+                class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              />
+            </label>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-light-on-surface">Special Handling Requirements</span>
+            <div class="flex flex-wrap gap-2">
+              @for (h of handlingOptions; track h) {
+                <button
+                  type="button"
+                  (click)="toggleHandling(h)"
+                  class="px-3.5 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+                  [class.bg-light-primary]="request.handling.includes(h)"
+                  [class.text-light-on-primary]="request.handling.includes(h)"
+                  [class.border-light-primary]="request.handling.includes(h)"
+                  [class.bg-light-surface]="!request.handling.includes(h)"
+                  [class.text-light-on-surface]="!request.handling.includes(h)"
+                  [class.border-light-outline-variant]="!request.handling.includes(h)"
+                >
+                  {{ h }}
+                </button>
+              }
+            </div>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface">Special Instructions / Attachments note</span>
+            <textarea
+              rows="3"
+              [(ngModel)]="request.notes"
+              name="notes"
+              class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+              placeholder="Dangerous goods declarations, temperature ranges, delivery windows…"
+            ></textarea>
+          </label>
+        </section>
+
+        <!-- Aircraft & Submit -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">
+              4. Aircraft Preference
+            </h2>
+            <div class="flex flex-col gap-2">
+              @for (a of aircraftOptions; track a) {
+                <label
+                  class="flex items-center gap-3 p-3 rounded-md border cursor-pointer transition-colors"
+                  [class.border-light-primary]="request.aircraftPref === a"
+                  [class.bg-light-primary/5]="request.aircraftPref === a"
+                  [class.border-light-outline-variant]="request.aircraftPref !== a"
+                >
+                  <input type="radio" name="aircraft" [value]="a" [(ngModel)]="request.aircraftPref" class="accent-[#C8102E]" />
+                  <span class="font-body text-body-md text-light-on-surface">{{ a }}</span>
+                </label>
+              }
+            </div>
+          </section>
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+          >
+            Submit Charter Request
+          </button>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-center">
+            The request enters the charter workflow at stage 1 — Operational Assessment follows automatically.
+          </p>
+        </aside>
+      </form>
+    }
+  </div>
+</div>

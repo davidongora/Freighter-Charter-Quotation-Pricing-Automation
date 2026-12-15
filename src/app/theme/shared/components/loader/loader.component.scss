@@ -1,0 +1,52 @@
+:host {
+  display: contents;
+}
+
+.kq-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes kq-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes kq-fill-rise {
+  0% { transform: translateY(100%); }
+  85% { transform: translateY(0%); }
+  100% { transform: translateY(0%); }
+}
+@keyframes kq-ring-fill {
+  0% { stroke-dashoffset: 314.16; }
+  85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+.kq-plane-orbit {
+  animation: kq-orbit 2.2s linear infinite;
+  transform-origin: center;
+}
+.kq-dot-fill {
+  animation: kq-fill-rise 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.kq-ring-progress {
+  animation: kq-ring-fill 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kq-plane-orbit,
+  .kq-dot-fill,
+  .kq-ring-progress {
+    animation: none;
+  }
+  .kq-dot-fill {
+    transform: translateY(35%);
+  }
+  .kq-ring-progress {
+    stroke-dashoffset: 110;
+  }
+}

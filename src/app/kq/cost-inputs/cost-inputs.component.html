@@ -1,0 +1,114 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Operations &amp; Costing</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Cost Inputs</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Centralised operational cost data feeding the pricing engine. Every value carries an effective date, source and owner — stale
+          inputs are flagged automatically.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <span class="px-3.5 py-1.5 rounded-full bg-warning/15 text-warning font-label text-label-sm">1 stale input</span>
+        <button
+          type="button"
+          class="px-5 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors"
+        >
+          + Add Cost Input
+        </button>
+      </div>
+    </div>
+
+    <!-- Category filter -->
+    <div class="flex flex-wrap gap-2">
+      @for (c of categories; track c) {
+        <button
+          type="button"
+          (click)="category = c"
+          class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+          [class.bg-light-primary]="category === c"
+          [class.text-light-on-primary]="category === c"
+          [class.border-light-primary]="category === c"
+          [class.bg-light-surface-container-low]="category !== c"
+          [class.text-light-on-surface]="category !== c"
+          [class.border-light-outline-variant]="category !== c"
+        >
+          {{ c === 'all' ? 'All Categories' : c }}
+        </button>
+      }
+    </div>
+
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[960px]">
+          <thead>
+            <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+              <th class="py-3 pr-4">Category</th>
+              <th class="py-3 pr-4">Cost Item</th>
+              <th class="py-3 pr-4">Value</th>
+              <th class="py-3 pr-4">Scope</th>
+              <th class="py-3 pr-4">Effective</th>
+              <th class="py-3 pr-4">Last Updated</th>
+              <th class="py-3 pr-4">Source</th>
+              <th class="py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of filtered; track i.item) {
+              <tr class="border-b border-light-outline-variant/50 hover:bg-light-surface-container transition-colors">
+                <td class="py-3 pr-4">
+                  <span
+                    class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container"
+                  >
+                    {{ i.cat }}
+                  </span>
+                </td>
+                <td class="py-3 pr-4 font-body text-body-md text-light-on-surface">{{ i.item }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ i.value }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.scope }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface-variant">{{ i.effective }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.updated }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.source }}</td>
+                <td class="py-3">
+                  @if (i.stale) {
+                    <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-warning/15 text-warning">Review Due</span>
+                  } @else {
+                    <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-success/15 text-success">Current</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 font-body text-body-sm text-light-on-surface-variant">
+        Cost inputs are owned by Finance and Operations data stewards. Changes require approval and are written to the audit trail.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <a
+        routerLink="/cost-breakdown"
+        class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col gap-1"
+      >
+        <span class="font-headline text-title-md text-light-on-surface">Cost Breakdown →</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">See consolidated costing for CR-2026-0142</span>
+      </a>
+      <a
+        routerLink="/pricing-simulator"
+        class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col gap-1"
+      >
+        <span class="font-headline text-title-md text-light-on-surface">Pricing Simulator →</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Apply margins to consolidated costs</span>
+      </a>
+      <a
+        routerLink="/activity"
+        class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col gap-1"
+      >
+        <span class="font-headline text-title-md text-light-on-surface">Audit Trail →</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Review who changed which cost input</span>
+      </a>
+    </div>
+  </div>
+</div>

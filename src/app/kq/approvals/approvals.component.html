@@ -1,0 +1,493 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6">
+      <a
+        routerLink="/"
+        class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+      >
+        <span class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight truncate" data-design-text-token="title-md">
+            Kenya Airways Cargo
+          </span>
+          <span class="font-mono text-mono-sm text-light-primary truncate" data-design-text-token="mono-sm">SKYQUOTE ENGINE</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+        <a
+          routerLink="/"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Overview
+        </a>
+        <a
+          routerLink="/charter-request"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Booking Calculator
+        </a>
+        <a
+          routerLink="/shipments"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Shipment Tracker
+        </a>
+        <a routerLink="/approvals" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">
+          Governance
+        </a>
+        <a
+          routerLink="/analytics"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Analytics
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          routerLink="/login"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-lg whitespace-nowrap hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <a
+          routerLink="/charter-request"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span data-design-text-token="label-lg">New Charter Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12 lg:py-16">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+      <!-- Page Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">
+            Commercial Director Console
+          </span>
+          <h1
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+            data-design-text-token="display-md"
+          >
+            Quotation Approval &amp; Governance
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Review margin floor exceptions, enforce role-based pricing authority, and inspect immutable quotation audit trails.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm"
+            data-design-text-token="label-sm"
+          >
+            <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+            Policy Floor: 15.0% Net Margin
+          </span>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pending Exceptions</span>
+          <span
+            id="kpi-pending"
+            class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums"
+            data-design-text-token="display-md"
+          >
+            2
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Below 15.0% margin floor
+          </span>
+        </div>
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Quote Conversion</span>
+          <span
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums"
+            data-design-text-token="display-md"
+          >
+            64.2%
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            30-day rolling charter win rate
+          </span>
+        </div>
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Avg. Fleet Margin</span>
+          <span
+            class="font-display text-display-md-mobile md:text-display-md text-success tabular-nums"
+            data-design-text-token="display-md"
+          >
+            +19.4%
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            +2.8 pts vs. manual baseline
+          </span>
+        </div>
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Audit Coverage</span>
+          <span
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums"
+            data-design-text-token="display-md"
+          >
+            100%
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            All quotes signed &amp; archived
+          </span>
+        </div>
+      </section>
+
+      <!-- Margin Exception Queue -->
+      <section class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Margin Exception Queue
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Approve or reject charter quotations that fall outside automated pricing guardrails.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter quotation queue">
+            <button
+              type="button"
+              data-filter="all"
+              class="gov-filter-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
+            >
+              All (4)
+            </button>
+            <button
+              type="button"
+              data-filter="pending"
+              class="gov-filter-btn px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-light-primary"
+            >
+              Pending (2)
+            </button>
+            <button
+              type="button"
+              data-filter="approved"
+              class="gov-filter-btn px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-light-primary"
+            >
+              Approved (2)
+            </button>
+          </div>
+        </div>
+
+        <div id="exception-queue" class="flex flex-col gap-4">
+          <!-- Row 1: Pending -->
+          <article
+            data-status="pending"
+            data-quote-id="KQ-CH-2026-8424"
+            data-margin="13.8%"
+            class="gov-row p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">KQ-CH-2026-8424</span>
+                <span
+                  class="row-status px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                >
+                  Pending Director Sign-Off
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Requested by A. Ochieng • 14m ago
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                NBO → HKG • Boeing 787-8 • 44.0t CEIV Pharma
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Exception reason: Strategic return-load contract discount (-1.2 pts below 15.0% floor).
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 shrink-0">
+              <div class="flex flex-col lg:text-right">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">
+                  USD 184,100
+                </span>
+                <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">13.8% Net Margin</span>
+              </div>
+              <div class="row-actions flex items-center gap-2">
+                <button
+                  type="button"
+                  class="approve-btn px-4 py-2 rounded-full bg-success text-on-success font-label text-label-sm hover:opacity-90 transition-opacity"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  class="reject-btn px-4 py-2 rounded-full bg-light-surface-container-low text-light-error border border-light-outline-variant font-label text-label-sm hover:border-light-error transition-colors"
+                >
+                  Reject
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2: Pending -->
+          <article
+            data-status="pending"
+            data-quote-id="KQ-CH-2026-8422"
+            data-margin="14.4%"
+            class="gov-row p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">KQ-CH-2026-8422</span>
+                <span
+                  class="row-status px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                >
+                  Pending Director Sign-Off
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Requested by M. Wanjiku • 38m ago
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                NBO → FRA • Boeing 787-8 • 42.5t Perishables
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Exception reason: Competitive match against charter broker quote (-0.6 pts below floor).
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 shrink-0">
+              <div class="flex flex-col lg:text-right">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">
+                  USD 136,500
+                </span>
+                <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">14.4% Net Margin</span>
+              </div>
+              <div class="row-actions flex items-center gap-2">
+                <button
+                  type="button"
+                  class="approve-btn px-4 py-2 rounded-full bg-success text-on-success font-label text-label-sm hover:opacity-90 transition-opacity"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  class="reject-btn px-4 py-2 rounded-full bg-light-surface-container-low text-light-error border border-light-outline-variant font-label text-label-sm hover:border-light-error transition-colors"
+                >
+                  Reject
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 3: Approved -->
+          <article
+            data-status="approved"
+            data-quote-id="KQ-CH-2026-8419"
+            data-margin="19.0%"
+            class="gov-row p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">KQ-CH-2026-8419</span>
+                <span
+                  class="row-status px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                >
+                  Auto-Approved
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Issued by SkyQuote Engine • 1h ago
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                NBO → LHR • Boeing 737-800F • 20.5t General Cargo
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Cleared commercial floor (+4.0 pts above 15.0% minimum). Customer proposal dispatched.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 shrink-0">
+              <div class="flex flex-col lg:text-right">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">
+                  USD 115,556
+                </span>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">19.0% Net Margin</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 4: Approved -->
+          <article
+            data-status="approved"
+            data-quote-id="KQ-CH-2026-8415"
+            data-margin="21.2%"
+            class="gov-row p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">KQ-CH-2026-8415</span>
+                <span
+                  class="row-status px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm"
+                  data-design-text-token="label-sm"
+                >
+                  Auto-Approved
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Issued by SkyQuote Engine • 3h ago
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                NBO → DXB • Boeing 737-800F • 23.9t E-Commerce
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Cleared commercial floor (+6.2 pts above 15.0% minimum). Charter flight dispatched.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 shrink-0">
+              <div class="flex flex-col lg:text-right">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">
+                  USD 86,500
+                </span>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">21.2% Net Margin</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Authority Matrix & Audit Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <section
+          class="lg:col-span-5 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4"
+        >
+          <h2
+            class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3"
+            data-design-text-token="title-lg"
+          >
+            Pricing Authority Matrix
+          </h2>
+          <div class="flex flex-col gap-3">
+            <div class="p-3.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Commercial Analyst</span>
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">≥ 15.0% Margin</span>
+            </div>
+            <div class="p-3.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Cargo Pricing Manager</span>
+              <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">13.5% – 14.9%</span>
+            </div>
+            <div class="p-3.5 rounded-DEFAULT bg-light-surface border border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Commercial Director</span>
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">&lt; 13.5% or &gt; $175k</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-7 p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+          <h2
+            class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3"
+            data-design-text-token="title-lg"
+          >
+            Immutable Quotation Audit Log
+          </h2>
+          <ul id="audit-log-list" class="flex flex-col gap-3">
+            <li class="flex items-center justify-between gap-4 py-2 border-b border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">
+                  KQ-CH-2026-8424 • Escalated to Commercial Director
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Margin 13.8% triggered Policy Rule #FLOOR-15
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">11:22 UTC</span>
+            </li>
+            <li class="flex items-center justify-between gap-4 py-2 border-b border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">
+                  KQ-CH-2026-8419 • Auto-Approved &amp; Issued
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  SkyQuote Engine verified 19.0% margin &amp; dispatched PDF
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">10:15 UTC</span>
+            </li>
+            <li class="flex items-center justify-between gap-4 py-2">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">
+                  KQ-CH-2026-8415 • Auto-Approved &amp; Dispatched
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  SkyQuote Engine verified 21.2% margin on NBO → DXB
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">08:40 UTC</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Expanded Footer -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-14 mt-12">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+          Kenya Airways Cargo — SkyQuote
+        </span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+          Automated freighter charter quotation, route scenario modelling, and shipment visibility built for the Kenya Airways Innovation
+          Challenge 2026.
+        </p>
+        <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">innovation@kenya-airways.com</span>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Platform</span>
+        <a routerLink="/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">SkyQuote Overview</a>
+        <a routerLink="/charter-request" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Booking Calculator
+        </a>
+        <a routerLink="/shipments" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Shipment Tracker
+        </a>
+        <a routerLink="/approvals" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Approval &amp; Governance
+        </a>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Primary Freighter Corridors</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → LHR • AMS • FRA • CDG
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → DXB • SHJ • BOM • HKG • CAN
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → JNB • LOS • DAR • EBB
+        </span>
+      </div>
+    </div>
+  </footer>
+</div>

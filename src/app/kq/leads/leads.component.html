@@ -1,0 +1,119 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Commercial</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Leads</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Prospective charter customers captured from the website, trade shows, referrals and outbound campaigns — before they become formal
+          requests.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        + Add Lead
+      </button>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+      <div class="flex flex-wrap gap-2">
+        @for (s of statuses; track s) {
+          <button
+            type="button"
+            (click)="status = s"
+            class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+            [class.bg-light-primary]="status === s"
+            [class.text-light-on-primary]="status === s"
+            [class.border-light-primary]="status === s"
+            [class.bg-light-surface-container-low]="status !== s"
+            [class.text-light-on-surface]="status !== s"
+            [class.border-light-outline-variant]="status !== s"
+          >
+            {{ s === 'all' ? 'All Leads' : s }}
+          </button>
+        }
+      </div>
+      <input
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Search name, company, route…"
+        class="w-full lg:w-80 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      @for (l of filtered; track l.email) {
+        <article
+          class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3 hover:border-light-primary/50 transition-colors"
+        >
+          <header class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span
+                class="w-10 h-10 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center font-headline text-title-md shrink-0"
+              >
+                {{ l.name.charAt(0) }}
+              </span>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-md text-light-on-surface">{{ l.name }}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">{{ l.company }}</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm shrink-0 {{ l.statusCls }}">{{ l.status }}</span>
+          </header>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant">{{ l.desc }}</p>
+
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 font-body text-body-sm border-t border-light-outline-variant pt-3">
+            <div>
+              <dt class="text-light-on-surface-variant">Email</dt>
+              <dd class="text-light-on-surface break-all">{{ l.email }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Phone</dt>
+              <dd class="text-light-on-surface">{{ l.phone }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Route interest</dt>
+              <dd class="font-mono text-mono-sm text-light-on-surface">{{ l.route }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Est. cargo</dt>
+              <dd class="text-light-on-surface">{{ l.cargo }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Source</dt>
+              <dd class="text-light-on-surface">{{ l.source }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Received</dt>
+              <dd class="text-light-on-surface">{{ l.received }}</dd>
+            </div>
+          </dl>
+
+          <div class="flex gap-2 pt-1">
+            <button
+              type="button"
+              class="flex-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors"
+            >
+              Convert to Request
+            </button>
+            <button
+              type="button"
+              class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors"
+            >
+              Log Contact
+            </button>
+          </div>
+        </article>
+      } @empty {
+        <div
+          class="col-span-full p-10 text-center font-body text-body-md text-light-on-surface-variant rounded-lg border border-light-outline-variant"
+        >
+          No leads match the current filters.
+        </div>
+      }
+    </div>
+  </div>
+</div>

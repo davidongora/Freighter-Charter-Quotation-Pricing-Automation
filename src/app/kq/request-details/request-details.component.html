@@ -1,0 +1,215 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <a routerLink="/charter-requests" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
+            ← Charter Requests
+          </a>
+          <span class="font-mono text-mono-sm text-light-primary">{{ requestId }}</span>
+        </div>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+          Maersk Air Cargo — NBO → LHR
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          38.5 t general cargo • Departure 12 Dec 2026 • B787-8 Freighter preferred •
+          <span class="text-error font-semibold">Urgent</span>
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <a
+          routerLink="/scenarios"
+          class="px-5 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors"
+        >
+          Compare Scenarios
+        </a>
+        <a
+          routerLink="/quotation-builder"
+          class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+        >
+          Build Quotation
+        </a>
+      </div>
+    </div>
+
+    <!-- Workflow Stepper -->
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="flex items-center justify-between overflow-x-auto gap-2">
+        @for (s of stages; track s; let i = $index) {
+          <div class="flex items-center gap-2 shrink-0">
+            <span
+              class="w-8 h-8 rounded-full flex items-center justify-center font-label text-label-sm"
+              [class.bg-light-primary]="i < currentStage"
+              [class.text-light-on-primary]="i < currentStage"
+              [class.bg-light-primary]="i === currentStage"
+              [class.text-light-on-primary]="i === currentStage"
+              [class.ring-2]="i === currentStage"
+              [class.ring-light-primary/40]="i === currentStage"
+              [class.bg-light-surface-container-highest]="i > currentStage"
+              [class.text-light-on-surface-variant]="i > currentStage"
+            >
+              {{ i < currentStage ? '✓' : i + 1 }}
+            </span>
+            <span
+              class="font-label text-label-sm whitespace-nowrap"
+              [class.text-light-primary]="i <= currentStage"
+              [class.text-light-on-surface-variant]="i > currentStage"
+            >
+              {{ s }}
+            </span>
+            @if (i < stages.length - 1) {
+              <span class="w-8 h-px bg-light-outline-variant mx-1 hidden sm:block"></span>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left: summary + checklist + comments -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Request Summary</h2>
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-3">
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant uppercase">Customer</dt>
+              <dd class="font-body text-body-md text-light-on-surface">Maersk Air Cargo</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant uppercase">Contact</dt>
+              <dd class="font-body text-body-md text-light-on-surface">L. van Dijk · l.vandijk@maersk.com</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant uppercase">Route</dt>
+              <dd class="font-mono text-mono-md text-light-on-surface">NBO → LHR (6,840 km)</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant uppercase">Departure</dt>
+              <dd class="font-body text-body-md text-light-on-surface">12 Dec 2026, 22:40 EAT</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant uppercase">Cargo</dt>
+              <dd class="font-body text-body-md text-light-on-surface">General cargo, 38.5 t, 14 PMC</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant uppercase">Assigned Officer</dt>
+              <dd class="font-body text-body-md text-light-on-surface">A. Otieno</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Workflow Checklist</h2>
+          <ul class="flex flex-col gap-2">
+            @for (c of checklist; track c.task) {
+              <li class="flex items-center gap-3">
+                <span
+                  class="w-5 h-5 rounded-full flex items-center justify-center font-mono text-mono-sm shrink-0"
+                  [class.bg-success]="c.done"
+                  [class.text-on-success]="c.done"
+                  [class.bg-light-surface-container-highest]="!c.done"
+                  [class.text-light-on-surface-variant]="!c.done"
+                >
+                  {{ c.done ? '✓' : '' }}
+                </span>
+                <span
+                  class="font-body text-body-md"
+                  [class.text-light-on-surface]="c.done"
+                  [class.text-light-on-surface-variant]="!c.done"
+                  [class.line-through]="c.done"
+                >
+                  {{ c.task }}
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Team Comments</h2>
+          <ul class="flex flex-col gap-3">
+            @for (c of comments; track c.time) {
+              <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-primary">{{ c.user }}</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ c.time }}</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface">{{ c.text }}</p>
+              </li>
+            }
+          </ul>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              [(ngModel)]="newComment"
+              (keyup.enter)="addComment()"
+              placeholder="Add a comment…"
+              class="flex-1 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+            />
+            <button
+              type="button"
+              (click)="addComment()"
+              class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
+            >
+              Post
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: linked workspace + docs + timeline -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Connected Workspace</h2>
+          @for (l of linked; track l.label) {
+            <a
+              [routerLink]="l.route"
+              class="flex items-center justify-between p-3 rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary transition-colors group"
+            >
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface group-hover:text-light-primary">{{ l.label }}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">{{ l.desc }}</span>
+              </div>
+              <span class="text-light-on-surface-variant group-hover:text-light-primary">→</span>
+            </a>
+          }
+        </section>
+
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Documents</h2>
+          @for (d of documents; track d.name) {
+            <div class="flex items-center justify-between p-3 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-body text-body-sm text-light-on-surface">{{ d.name }}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ d.size }} • {{ d.date }}</span>
+              </div>
+              <button type="button" class="font-label text-label-sm text-light-primary hover:underline">Download</button>
+            </div>
+          }
+        </section>
+
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Activity Timeline</h2>
+          <ul class="flex flex-col gap-3">
+            @for (t of timeline; track t.time) {
+              <li class="flex gap-3">
+                <div class="flex flex-col items-center">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary mt-1.5 shrink-0"></span>
+                  <span class="w-px flex-1 bg-light-outline-variant"></span>
+                </div>
+                <div class="flex flex-col pb-2">
+                  <span class="font-body text-body-sm text-light-on-surface">
+                    <span class="font-label text-label-sm text-light-primary">{{ t.user }}</span>
+                    — {{ t.action }}
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ t.time }}</span>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

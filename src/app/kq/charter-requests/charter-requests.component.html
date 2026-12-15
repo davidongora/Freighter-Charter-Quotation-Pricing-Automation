@@ -1,0 +1,116 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Charter Management</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Charter Requests</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Central inbox for all incoming freighter charter enquiries across commercial channels.
+        </p>
+      </div>
+      <a
+        routerLink="/new-request"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        + New Charter Request
+      </a>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+      <div class="flex flex-wrap gap-2">
+        @for (
+          f of ['all', 'New', 'In Costing', 'Pricing Review', 'Awaiting Approval', 'Sent to Customer', 'Won', 'urgent', 'unassigned'];
+          track f
+        ) {
+          <button
+            type="button"
+            (click)="setFilter(f)"
+            class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+            [class.bg-light-primary]="filter === f"
+            [class.text-light-on-primary]="filter === f"
+            [class.border-light-primary]="filter === f"
+            [class.bg-light-surface-container-low]="filter !== f"
+            [class.text-light-on-surface]="filter !== f"
+            [class.border-light-outline-variant]="filter !== f"
+          >
+            {{ f === 'all' ? 'All Requests' : f }}
+          </button>
+        }
+      </div>
+      <input
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Search customer, route, request ID…"
+        class="w-full lg:w-80 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+      />
+    </div>
+
+    <!-- Requests Table -->
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[960px]">
+          <thead>
+            <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+              <th class="py-3 pr-4">Request</th>
+              <th class="py-3 pr-4">Customer</th>
+              <th class="py-3 pr-4">Route</th>
+              <th class="py-3 pr-4">Weight</th>
+              <th class="py-3 pr-4">Departure</th>
+              <th class="py-3 pr-4">Priority</th>
+              <th class="py-3 pr-4">Officer</th>
+              <th class="py-3 pr-4">Workflow</th>
+              <th class="py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of filtered; track r.id) {
+              <tr class="border-b border-light-outline-variant/50 hover:bg-light-surface-container transition-colors">
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-primary whitespace-nowrap">
+                  <a [routerLink]="['/requests', r.id]">{{ r.id }}</a>
+                </td>
+                <td class="py-3 pr-4">
+                  <div class="font-body text-body-sm text-light-on-surface">{{ r.customer }}</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">{{ r.contact }}</div>
+                </td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface whitespace-nowrap">{{ r.origin }} → {{ r.dest }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ r.weight }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface whitespace-nowrap">{{ r.date }}</td>
+                <td class="py-3 pr-4">
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm {{ r.priorityCls }}">{{ r.priority }}</span>
+                </td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ r.officer }}</td>
+                <td class="py-3 pr-4">
+                  <div class="flex gap-1">
+                    @for (s of [1, 2, 3, 4, 5, 6, 7]; track s) {
+                      <span
+                        class="w-2 h-2 rounded-full"
+                        [class.bg-light-primary]="s <= r.stage"
+                        [class.bg-light-surface-container-highest]="s > r.stage"
+                      ></span>
+                    }
+                  </div>
+                </td>
+                <td class="py-3">
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap {{ r.statusCls }}">
+                    {{ r.status }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="py-10 text-center font-body text-body-md text-light-on-surface-variant">
+                  No charter requests match the current filters.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+        <span>Showing {{ filtered.length }} of {{ requests.length }} requests</span>
+        <span class="font-mono text-mono-sm">Auto-refresh: 30s</span>
+      </div>
+    </section>
+  </div>
+</div>

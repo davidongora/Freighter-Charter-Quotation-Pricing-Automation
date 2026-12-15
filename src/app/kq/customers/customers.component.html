@@ -1,0 +1,117 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Commercial</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Customers</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Charter clients and prospective customers — contact details, request history and lifetime charter value.
+        </p>
+      </div>
+      <button
+        type="button"
+        (click)="showForm = !showForm"
+        class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        + Register Customer
+      </button>
+    </div>
+
+    @if (showForm) {
+      <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-primary/40 flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Register New Charter Customer</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <input
+            type="text"
+            placeholder="Company name *"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+          <input
+            type="text"
+            placeholder="Contact person"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+          <input
+            type="tel"
+            placeholder="Telephone"
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          />
+          <select
+            class="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+          >
+            <option>Global Forwarder</option>
+            <option>3PL</option>
+            <option>Airline / GSA</option>
+            <option>Direct Shipper</option>
+            <option>Specialist</option>
+          </select>
+          <button type="button" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+            Save Customer
+          </button>
+        </div>
+      </section>
+    }
+
+    <input
+      type="search"
+      [(ngModel)]="search"
+      placeholder="Search customers…"
+      class="w-full lg:w-80 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+    />
+
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[960px]">
+          <thead>
+            <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+              <th class="py-3 pr-4">Company</th>
+              <th class="py-3 pr-4">Contact</th>
+              <th class="py-3 pr-4">Category</th>
+              <th class="py-3 pr-4">Requests</th>
+              <th class="py-3 pr-4">Quotes</th>
+              <th class="py-3 pr-4">Charter LTV</th>
+              <th class="py-3 pr-4">Last Activity</th>
+              <th class="py-3">Profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of filtered; track c.company) {
+              <tr class="border-b border-light-outline-variant/50 hover:bg-light-surface-container transition-colors">
+                <td class="py-3 pr-4 font-body text-body-md text-light-on-surface">{{ c.company }}</td>
+                <td class="py-3 pr-4">
+                  <div class="font-body text-body-sm text-light-on-surface">{{ c.contact }}</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">{{ c.email }}</div>
+                </td>
+                <td class="py-3 pr-4">
+                  <span
+                    class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container"
+                  >
+                    {{ c.category }}
+                  </span>
+                </td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ c.requests }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ c.quotes }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ c.ltv }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ c.lastActivity }}</td>
+                <td class="py-3">
+                  <button type="button" class="font-label text-label-sm text-light-primary hover:underline">View →</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="py-10 text-center font-body text-body-md text-light-on-surface-variant">
+                  No customers match your search.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

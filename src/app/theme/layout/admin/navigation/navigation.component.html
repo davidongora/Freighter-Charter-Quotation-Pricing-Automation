@@ -1,0 +1,16 @@
+<nav class="">
+  <div class="navbar-wrapper">
+    <div class="m-header">
+      <a [routerLink]="['/dashboard']" class="b-brand">
+        <span class="logo d-inline-flex align-items-center fw-bold text-white" style="font-size: 18px; letter-spacing: -0.3px">
+          <span class="d-inline-flex align-items-center justify-content-center rounded me-2" style="width: 34px; height: 34px; background: #fff; color: #c8102e">
+            <i class="ti ti-plane-departure" style="font-size: 20px"></i>
+          </span>
+          KQ&nbsp;Cargo
+        </span>
+      </a>
+    </div>
+    <app-nav-content (NavCollapsedMob)="navCollapseMob()" (SubmenuCollapse)="navSubmenuCollapse()"
+      class="scroll-div w-100 compact" />
+  </div>
+</nav>

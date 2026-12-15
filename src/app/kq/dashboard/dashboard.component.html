@@ -1,0 +1,370 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6">
+      <a
+        routerLink="/"
+        class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+      >
+        <span class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight truncate" data-design-text-token="title-md">
+            Kenya Airways Cargo
+          </span>
+          <span class="font-mono text-mono-sm text-light-primary truncate" data-design-text-token="mono-sm">SKYQUOTE ENGINE</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+        <a
+          routerLink="/"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Overview
+        </a>
+        <a
+          routerLink="/charter-request"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Booking Calculator
+        </a>
+        <a
+          routerLink="/shipments"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Shipment Tracker
+        </a>
+        <a
+          routerLink="/approvals"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Governance
+        </a>
+        <a routerLink="/analytics" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">Analytics</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          routerLink="/login"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-lg whitespace-nowrap hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <a
+          routerLink="/charter-request"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span data-design-text-token="label-lg">New Charter Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12 lg:py-16">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+      <!-- Page Header + Timeframe Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">
+            Revenue Management Intelligence
+          </span>
+          <h1
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+            data-design-text-token="display-md"
+          >
+            Commercial Analytics &amp; Profitability
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Track charter quotation conversion rates, corridor yield trends, and freighter fleet utilization in real time.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2" role="tablist" aria-label="Reporting period">
+          <button
+            type="button"
+            data-period="30d"
+            class="an-period-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
+          >
+            Last 30 Days
+          </button>
+          <button
+            type="button"
+            data-period="q3"
+            class="an-period-btn px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-light-primary"
+          >
+            Q3 2026
+          </button>
+          <button
+            type="button"
+            data-period="ytd"
+            class="an-period-btn px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-light-primary"
+          >
+            YTD 2026
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Charter Revenue</span>
+          <span
+            id="an-revenue"
+            class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums"
+            data-design-text-token="display-md"
+          >
+            USD 4.82M
+          </span>
+          <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">+18.6% vs. prior period</span>
+        </div>
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Quote Conversion</span>
+          <span
+            id="an-conversion"
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums"
+            data-design-text-token="display-md"
+          >
+            64.2%
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            48 won of 75 issued quotes
+          </span>
+        </div>
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Avg. Net Margin</span>
+          <span
+            id="an-margin"
+            class="font-display text-display-md-mobile md:text-display-md text-success tabular-nums"
+            data-design-text-token="display-md"
+          >
+            +19.4%
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            +4.4 pts above 15% floor
+          </span>
+        </div>
+        <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fleet Utilization</span>
+          <span
+            id="an-util"
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums"
+            data-design-text-token="display-md"
+          >
+            84.6%
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            11.4 avg block hrs / day
+          </span>
+        </div>
+      </section>
+
+      <!-- Conversion Funnel & Route Yield Trends -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Quote Conversion Funnel -->
+        <section class="lg:col-span-5 p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
+          <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Quote Conversion Funnel</h2>
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">TURNAROUND &lt; 5M</span>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between font-body text-body-sm">
+                <span class="text-light-on-surface">1. Charter Inquiries Logged</span>
+                <span class="font-mono text-light-on-surface font-semibold tabular-nums">92 (100%)</span>
+              </div>
+              <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between font-body text-body-sm">
+                <span class="text-light-on-surface">2. Quotes Issued &lt; 10 Min</span>
+                <span class="font-mono text-light-on-surface font-semibold tabular-nums">75 (81.5%)</span>
+              </div>
+              <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 81.5%"></div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between font-body text-body-sm">
+                <span class="text-light-on-surface">3. Floor-Approved Proposals</span>
+                <span class="font-mono text-light-on-surface font-semibold tabular-nums">68 (73.9%)</span>
+              </div>
+              <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 73.9%"></div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between font-body text-body-sm">
+                <span class="text-light-on-surface">4. Confirmed &amp; Flown Charters</span>
+                <span class="font-mono text-success font-semibold tabular-nums">48 (64.2% win)</span>
+              </div>
+              <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 64.2%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Route Yield Trends (Top Corridors) -->
+        <section class="lg:col-span-7 p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
+          <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+              Corridor Yield &amp; Margin Performance
+            </h2>
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">USD / KG YIELD</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold">NBO → LHR</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums">+18.4% Margin</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 82%"></div>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">USD 3.29 / kg • 16 charters</span>
+            </div>
+
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold">NBO → AMS</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums">+19.1% Margin</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 86%"></div>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">USD 3.23 / kg • 14 charters</span>
+            </div>
+
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold">NBO → DXB</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums">+21.2% Margin</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 92%"></div>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">USD 3.62 / kg • 11 charters</span>
+            </div>
+
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface font-semibold">NBO → HKG</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums">+16.7% Margin</span>
+              </div>
+              <div class="h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 74%"></div>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">USD 4.21 / kg • 7 charters</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Aircraft Utilization & Profitability Table -->
+      <section class="p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            Aircraft Utilization &amp; Profitability
+          </h2>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">ACTIVE FREIGHTER FLEET</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Aircraft Frame</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Block Hours</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Payload Factor</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Revenue / Block Hr</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Net Margin</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface">Boeing 787-8 Widebody</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">342 hrs</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">88.4%</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">USD 16,420</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-success font-semibold tabular-nums">+18.6%</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface">Boeing 737-800F Freighter</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">298 hrs</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">83.1%</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">USD 14,180</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-success font-semibold tabular-nums">+20.8%</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface">Boeing 737-300F Regional</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">184 hrs</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">79.5%</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">USD 11,850</td>
+                <td class="px-4 py-3.5 font-mono text-mono-sm text-success font-semibold tabular-nums">+22.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Expanded Footer -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-14 mt-12">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+          Kenya Airways Cargo — SkyQuote
+        </span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+          Automated freighter charter quotation, route scenario modelling, and shipment visibility built for the Kenya Airways Innovation
+          Challenge 2026.
+        </p>
+        <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">innovation@kenya-airways.com</span>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Platform</span>
+        <a routerLink="/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">SkyQuote Overview</a>
+        <a routerLink="/charter-request" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Booking Calculator
+        </a>
+        <a routerLink="/shipments" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Shipment Tracker
+        </a>
+        <a routerLink="/approvals" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Approval &amp; Governance
+        </a>
+        <a routerLink="/analytics" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Commercial Analytics
+        </a>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Primary Freighter Corridors</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → LHR • AMS • FRA • CDG
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → DXB • SHJ • BOM • HKG • CAN
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → JNB • LOS • DAR • EBB
+        </span>
+      </div>
+    </div>
+  </footer>
+</div>

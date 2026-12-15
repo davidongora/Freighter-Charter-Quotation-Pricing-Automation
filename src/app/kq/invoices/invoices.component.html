@@ -1,0 +1,119 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Commercial</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Invoices</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Approved invoices raised against won charters — amounts, payment status and due dates.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        + Raise Invoice
+      </button>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Collected</span>
+        <span class="font-display text-headline-md text-success tabular-nums">{{ fmt(totals.paid) }}</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">{{ countBy('Paid') }} invoices paid</span>
+      </div>
+      <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Pending</span>
+        <span class="font-display text-headline-md text-light-tertiary tabular-nums">{{ fmt(totals.pending) }}</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Awaiting payment</span>
+      </div>
+      <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Overdue</span>
+        <span class="font-display text-headline-md text-error tabular-nums">{{ fmt(totals.overdue) }}</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Requires follow-up</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+      <div class="flex flex-wrap gap-2">
+        @for (s of statuses; track s) {
+          <button
+            type="button"
+            (click)="status = s"
+            class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+            [class.bg-light-primary]="status === s"
+            [class.text-light-on-primary]="status === s"
+            [class.border-light-primary]="status === s"
+            [class.bg-light-surface-container-low]="status !== s"
+            [class.text-light-on-surface]="status !== s"
+            [class.border-light-outline-variant]="status !== s"
+          >
+            {{ s === 'all' ? 'All Invoices' : s }}
+          </button>
+        }
+      </div>
+      <input
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Search invoice, customer, charter…"
+        class="w-full lg:w-80 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+      />
+    </div>
+
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[960px]">
+          <thead>
+            <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+              <th class="py-3 pr-4">Invoice</th>
+              <th class="py-3 pr-4">Charter</th>
+              <th class="py-3 pr-4">Customer</th>
+              <th class="py-3 pr-4">Route</th>
+              <th class="py-3 pr-4">Amount</th>
+              <th class="py-3 pr-4">Issued</th>
+              <th class="py-3 pr-4">Due</th>
+              <th class="py-3 pr-4">Paid</th>
+              <th class="py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of filtered; track i.no) {
+              <tr class="border-b border-light-outline-variant/50 hover:bg-light-surface-container transition-colors">
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-primary">{{ i.no }}</td>
+                <td class="py-3 pr-4">
+                  <a
+                    [routerLink]="['/requests', i.charter]"
+                    class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary"
+                  >
+                    {{ i.charter }}
+                  </a>
+                  <div class="font-mono text-mono-sm text-light-on-surface-variant/60">{{ i.quote }}</div>
+                </td>
+                <td class="py-3 pr-4 font-body text-body-md text-light-on-surface">{{ i.customer }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface">{{ i.route }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ i.amount }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.issued }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.due }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ i.paidOn }}</td>
+                <td class="py-3">
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm {{ i.statusCls }}">{{ i.status }}</span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="py-10 text-center font-body text-body-md text-light-on-surface-variant">
+                  No invoices match the current filters.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+        <span>Showing {{ filtered.length }} of {{ invoices.length }} invoices</span>
+        <span class="font-mono text-mono-sm">Outstanding: {{ fmt(totals.pending + totals.overdue) }}</span>
+      </div>
+    </section>
+  </div>
+</div>

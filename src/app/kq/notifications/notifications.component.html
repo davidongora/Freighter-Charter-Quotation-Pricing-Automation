@@ -1,0 +1,45 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Workspace</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Notifications</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">Workflow events requiring your attention — approvals, new requests, cost data alerts and customer outcomes.</p>
+      </div>
+      <button type="button" (click)="markAllRead()" class="px-5 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">Mark all read</button>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      @for (f of ['all', 'unread', 'Approval Required', 'New Request', 'Cost Data', 'Customer Outcome']; track f) {
+        <button type="button" (click)="filter = f"
+          class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+          [class.bg-light-primary]="filter === f" [class.text-light-on-primary]="filter === f" [class.border-light-primary]="filter === f"
+          [class.bg-light-surface-container-low]="filter !== f" [class.text-light-on-surface]="filter !== f" [class.border-light-outline-variant]="filter !== f">
+          {{ f === 'all' ? 'All' : f === 'unread' ? 'Unread' : f }}
+        </button>
+      }
+    </div>
+
+    <ul class="flex flex-col gap-3">
+      @for (n of filtered; track n.msg) {
+        <li>
+          <a [routerLink]="n.route" class="flex items-start gap-4 p-4 rounded-lg border transition-colors"
+            [class.border-light-primary/50]="!n.read" [class.bg-light-primary/5]="!n.read" [class.border-light-outline-variant]="n.read" [class.bg-light-surface-container-low]="n.read" [class.hover:border-light-primary]="true">
+            <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0" [class.bg-light-primary]="!n.read" [class.bg-light-outline-variant]="n.read"></span>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-4">
+                <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm self-start {{ n.typeCls }}">{{ n.type }}</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">{{ n.time }}</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">{{ n.msg }}</p>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Ref: {{ n.ref }}</span>
+            </div>
+          </a>
+        </li>
+      } @empty {
+        <li class="p-10 text-center font-body text-body-md text-light-on-surface-variant rounded-lg border border-light-outline-variant">No notifications in this view.</li>
+      }
+    </ul>
+  </div>
+</div>

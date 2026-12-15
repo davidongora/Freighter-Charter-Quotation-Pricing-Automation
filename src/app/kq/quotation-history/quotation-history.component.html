@@ -1,0 +1,99 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Pricing &amp; Quotations</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Quotation History</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Searchable record of every quotation issued by the charter team — versions, outcomes and underlying assumptions.
+        </p>
+      </div>
+      <a
+        routerLink="/quotation-builder"
+        class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        New Quotation
+      </a>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+      <div class="flex flex-wrap gap-2">
+        @for (o of ['all', 'Pending', 'Sent', 'Accepted', 'Rejected', 'Expired']; track o) {
+          <button
+            type="button"
+            (click)="outcome = o"
+            class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+            [class.bg-light-primary]="outcome === o"
+            [class.text-light-on-primary]="outcome === o"
+            [class.border-light-primary]="outcome === o"
+            [class.bg-light-surface-container-low]="outcome !== o"
+            [class.text-light-on-surface]="outcome !== o"
+            [class.border-light-outline-variant]="outcome !== o"
+          >
+            {{ o === 'all' ? 'All Outcomes' : o }}
+          </button>
+        }
+      </div>
+      <input
+        type="search"
+        [(ngModel)]="search"
+        placeholder="Search quote no, customer, route…"
+        class="w-full lg:w-80 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+      />
+    </div>
+
+    <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[960px]">
+          <thead>
+            <tr class="font-label text-label-sm text-light-on-surface-variant uppercase border-b border-light-outline-variant">
+              <th class="py-3 pr-4">Quote No.</th>
+              <th class="py-3 pr-4">Request</th>
+              <th class="py-3 pr-4">Customer</th>
+              <th class="py-3 pr-4">Route</th>
+              <th class="py-3 pr-4">Amount</th>
+              <th class="py-3 pr-4">Margin</th>
+              <th class="py-3 pr-4">Ver.</th>
+              <th class="py-3 pr-4">Issued</th>
+              <th class="py-3">Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (x of filtered; track x.no) {
+              <tr class="border-b border-light-outline-variant/50 hover:bg-light-surface-container transition-colors">
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-primary">{{ x.no }}</td>
+                <td class="py-3 pr-4">
+                  <a
+                    [routerLink]="['/requests', x.request]"
+                    class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary"
+                  >
+                    {{ x.request }}
+                  </a>
+                </td>
+                <td class="py-3 pr-4 font-body text-body-md text-light-on-surface">{{ x.customer }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface">{{ x.route }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ x.amount }}</td>
+                <td class="py-3 pr-4 font-mono text-mono-sm text-light-on-surface tabular-nums">{{ x.margin }}</td>
+                <td class="py-3 pr-4 font-label text-label-sm text-light-on-surface-variant">{{ x.version }}</td>
+                <td class="py-3 pr-4 font-body text-body-sm text-light-on-surface-variant">{{ x.issued }}</td>
+                <td class="py-3">
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm {{ x.outcomeCls }}">{{ x.outcome }}</span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="py-10 text-center font-body text-body-md text-light-on-surface-variant">
+                  No quotations match the current filters.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+        <span>Showing {{ filtered.length }} of {{ quotes.length }} quotations</span>
+        <span class="font-mono text-mono-sm">Win rate (90d): 62%</span>
+      </div>
+    </section>
+  </div>
+</div>

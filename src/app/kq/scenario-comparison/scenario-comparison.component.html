@@ -1,0 +1,104 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Pricing &amp; Quotations</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Scenario Comparison</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Compare aircraft, routing, payload and pricing assumptions for CR-2026-0142 before committing to a quotation.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <a
+          routerLink="/cost-breakdown"
+          class="px-5 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors"
+        >
+          Cost Breakdown
+        </a>
+        <a
+          routerLink="/quotation-builder"
+          class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+        >
+          Transfer to Quotation Builder
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      @for (s of scenarios; track s.name) {
+        <section
+          class="p-6 rounded-lg border flex flex-col gap-4 transition-colors"
+          [class.border-light-primary]="selected === s.name"
+          [class.bg-light-primary/5]="selected === s.name"
+          [class.border-light-outline-variant]="selected !== s.name"
+          [class.bg-light-surface-container-low]="selected !== s.name"
+        >
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">{{ s.name }}</h2>
+            <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container">
+              {{ s.tag }}
+            </span>
+          </header>
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 font-body text-body-sm">
+            <div>
+              <dt class="text-light-on-surface-variant">Aircraft</dt>
+              <dd class="text-light-on-surface">{{ s.aircraft }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Route</dt>
+              <dd class="text-light-on-surface font-mono text-mono-sm">{{ s.route }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Payload</dt>
+              <dd class="text-light-on-surface">{{ s.payload }}</dd>
+            </div>
+            <div>
+              <dt class="text-light-on-surface-variant">Feasibility</dt>
+              <dd class="font-label text-label-sm {{ s.feasCls }}">{{ s.feasibility }}</dd>
+            </div>
+          </dl>
+          <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-2">
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Total cost</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">{{ fmt(s.cost) }}</span>
+            </div>
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Quote price</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">{{ fmt(s.quote) }}</span>
+            </div>
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Gross profit</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">{{ fmt(s.profit) }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Margin</span>
+              <span class="font-display text-title-lg text-light-primary tabular-nums">{{ s.margin }}%</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">{{ s.notes }}</p>
+          <button
+            type="button"
+            (click)="select(s.name)"
+            class="mt-auto w-full px-4 py-2.5 rounded-full font-label text-label-lg transition-colors"
+            [class.bg-light-primary]="selected === s.name"
+            [class.text-light-on-primary]="selected === s.name"
+            [class.border]="selected !== s.name"
+            [class.border-light-outline-variant]="selected !== s.name"
+            [class.text-light-on-surface]="selected !== s.name"
+          >
+            {{ selected === s.name ? '✓ Selected Scenario' : 'Select Scenario' }}
+          </button>
+        </section>
+      }
+    </div>
+
+    <section class="p-6 rounded-lg bg-light-tertiary-container/40 border border-light-outline-variant flex flex-col gap-2">
+      <h2 class="font-headline text-title-md text-light-on-surface">Commercial Note</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Option C yields the highest gross profit (USD 28,700) and is justified by the customer's urgent 20 Dec deadline. Option B offers the
+        lowest customer price but adds transit time and handling complexity. The cheapest operational scenario is not always the best
+        commercial decision — selection remains with the authorised charter officer.
+      </p>
+    </section>
+  </div>
+</div>

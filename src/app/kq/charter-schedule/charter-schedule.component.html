@@ -1,0 +1,118 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="max-w-12xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary uppercase">Charter Management</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Charter Schedule</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Calendar and timeline view of requested and confirmed charter movements. Aircraft allocation shown is indicative pending
+          operations confirmation.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        @for (v of ['week', 'month']; track v) {
+          <button
+            type="button"
+            (click)="view = v"
+            class="px-4 py-1.5 rounded-full font-label text-label-sm border transition-colors"
+            [class.bg-light-primary]="view === v"
+            [class.text-light-on-primary]="view === v"
+            [class.border-light-primary]="view === v"
+            [class.bg-light-surface-container-low]="view !== v"
+            [class.text-light-on-surface]="view !== v"
+            [class.border-light-outline-variant]="view !== v"
+          >
+            {{ v === 'week' ? 'Week' : 'Month' }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Week timeline -->
+      <section class="lg:col-span-8 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <header class="flex items-center justify-between border-b border-light-outline-variant pb-3 mb-5">
+          <h2 class="font-headline text-title-lg text-light-on-surface">This Week — 08–14 Dec 2026</h2>
+          <div class="flex gap-4 font-label text-label-sm text-light-on-surface-variant">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              Confirmed
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+              Tentative
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-tertiary"></span>
+              In Review
+            </span>
+          </div>
+        </header>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          @for (d of days; track d.date) {
+            <div class="rounded-lg border border-light-outline-variant bg-light-surface p-3 flex flex-col gap-3 min-h-[140px]">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">{{ d.date }}</span>
+              @for (e of d.entries; track e.flight) {
+                <a
+                  [routerLink]="['/requests', 'CR-2026-0142']"
+                  class="p-2.5 rounded-md border border-light-outline-variant hover:border-light-primary transition-colors flex flex-col gap-1"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-light-primary">{{ e.flight }}</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ e.time }}</span>
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface">{{ e.route }}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">{{ e.aircraft }}</span>
+                  <span class="px-2 py-0.5 rounded-full font-label text-label-sm self-start {{ e.statusCls }}">{{ e.status }}</span>
+                </a>
+              } @empty {
+                <span class="font-body text-body-sm text-light-on-surface-variant/60 italic">No charters</span>
+              }
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Conflicts & deadlines -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Scheduling Conflicts</h2>
+          @for (c of conflicts; track c.route) {
+            <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-primary">{{ c.route }}</span>
+                <span
+                  class="px-2 py-0.5 rounded-full font-label text-label-sm"
+                  [class.bg-error]="c.severity === 'High'"
+                  [class.text-on-error]="c.severity === 'High'"
+                  [class.bg-warning]="c.severity !== 'High'"
+                  [class.text-on-warning]="c.severity !== 'High'"
+                >
+                  {{ c.severity }}
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">{{ c.issue }}</p>
+            </div>
+          }
+        </section>
+        <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3">Customer Deadlines</h2>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+            <li class="flex justify-between">
+              <span>Maersk LOI expiry — CR-2026-0142</span>
+              <span class="font-mono text-light-error">48h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>DHL quote validity — KQ-CH-2026-8418</span>
+              <span class="font-mono text-warning">5d</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Ceva proposal review</span>
+              <span class="font-mono text-light-on-surface-variant">9d</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>

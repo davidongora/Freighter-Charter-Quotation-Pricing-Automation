@@ -1,0 +1,349 @@
+<div class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6">
+      <a
+        routerLink="/"
+        class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm"
+      >
+        <span class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight truncate" data-design-text-token="title-md">
+            Kenya Airways Cargo
+          </span>
+          <span class="font-mono text-mono-sm text-light-primary truncate" data-design-text-token="mono-sm">SKYQUOTE ENGINE</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+        <a
+          routerLink="/"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Overview
+        </a>
+        <a
+          routerLink="/charter-request"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Booking Calculator
+        </a>
+        <a routerLink="/shipments" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">
+          Shipment Tracker
+        </a>
+        <a
+          routerLink="/approvals"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Governance
+        </a>
+        <a
+          routerLink="/analytics"
+          class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+        >
+          Analytics
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          routerLink="/login"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-lg whitespace-nowrap hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <a
+          routerLink="/charter-request"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span data-design-text-token="label-lg">New Charter Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12 lg:py-16">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+      <!-- Page Header + AWB Search -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+        <div class="flex flex-col gap-3 max-w-xl">
+          <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">
+            Live Air Waybill &amp; Charter Telemetry
+          </span>
+          <h1
+            class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+            data-design-text-token="display-md"
+          >
+            KQ Cargo Shipment Tracker
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Monitor active freighter rotations, cold-chain sensor readings, and milestone clearances across the Kenya Airways network.
+          </p>
+        </div>
+
+        <form id="awb-search-form" class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <input
+            id="awb-input"
+            type="text"
+            value="706-48291034"
+            placeholder="Enter AWB (e.g. 706-48291034)"
+            class="rounded-full border-light-outline-variant bg-light-surface-container-low px-5 py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary min-w-64"
+          />
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Track AWB</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick-Select Active Shipments -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Active Charters:</span>
+        <button
+          type="button"
+          data-awb="706-48291034"
+          class="awb-chip px-3.5 py-1.5 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change"
+        >
+          706-48291034 • NBO→LHR
+        </button>
+        <button
+          type="button"
+          data-awb="706-91827364"
+          class="awb-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm hover:border-light-primary transition-colors duration-state-change"
+        >
+          706-91827364 • NBO→AMS
+        </button>
+        <button
+          type="button"
+          data-awb="706-55102938"
+          class="awb-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm hover:border-light-primary transition-colors duration-state-change"
+        >
+          706-55102938 • NBO→DXB
+        </button>
+        <button
+          type="button"
+          data-awb="706-33819204"
+          class="awb-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm hover:border-light-primary transition-colors duration-state-change"
+        >
+          706-33819204 • NBO→HKG
+        </button>
+      </div>
+
+      <!-- Live Flight Progress Card -->
+      <section class="p-6 sm:p-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span id="trk-awb-code" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">
+              AWB 706-48291034 • FLIGHT KQ-8802
+            </span>
+            <h2 id="trk-route" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Nairobi (NBO) → London Heathrow (LHR)
+            </h2>
+          </div>
+          <span
+            id="trk-status-badge"
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
+            data-design-text-token="label-sm"
+          >
+            In Flight • FL370
+          </span>
+        </div>
+
+        <!-- Flight Progress Bar -->
+        <div class="flex flex-col gap-3 py-2">
+          <div class="relative h-2.5 rounded-full bg-light-surface-container-highest overflow-hidden">
+            <div id="trk-progress-bar" class="h-full bg-light-primary rounded-full" style="width: 68%"></div>
+          </div>
+          <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
+            <span id="trk-origin-time" data-design-text-token="mono-sm">DEP NBO 08:15 EAT</span>
+            <span id="trk-progress-pct" class="text-light-primary" data-design-text-token="mono-sm">68% Complete • 2h 48m Remaining</span>
+            <span id="trk-dest-eta" data-design-text-token="mono-sm">ETA LHR 14:00 GMT</span>
+          </div>
+        </div>
+
+        <!-- 4 Telemetry Tiles -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              Aircraft &amp; Tail
+            </span>
+            <span id="trk-aircraft" class="font-mono text-mono-md text-light-on-surface font-semibold" data-design-text-token="mono-md">
+              B787-8 • 5Y-KZB
+            </span>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              Cargo Weight / ULDs
+            </span>
+            <span
+              id="trk-weight"
+              class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums"
+              data-design-text-token="mono-md"
+            >
+              38,400 kg • 12 PMC
+            </span>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hold Temperature</span>
+            <span id="trk-temp" class="font-mono text-mono-md text-success font-semibold tabular-nums" data-design-text-token="mono-md">
+              +2.4°C (Optimal)
+            </span>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Charter Quote Ref</span>
+            <span id="trk-quote" class="font-mono text-mono-md text-light-primary font-semibold" data-design-text-token="mono-md">
+              KQ-CH-2026-8412
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Milestone Feed & Manifest -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <section class="lg:col-span-7 p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
+          <h3
+            class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3"
+            data-design-text-token="title-lg"
+          >
+            Operational Milestones
+          </h3>
+          <ol id="trk-milestones" class="flex flex-col gap-4">
+            <li class="flex items-start justify-between gap-4 pb-4 border-b border-light-outline-variant">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">flight_takeoff</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Cruising Over Mediterranean Corridor
+                  </span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Telemetry verified • Altitude 37,000 ft • Ground speed 485 kts
+                  </span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">11:12 UTC</span>
+            </li>
+            <li class="flex items-start justify-between gap-4 pb-4 border-b border-light-outline-variant">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Departed Nairobi (NBO)
+                  </span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Runway 06 departure • All 12 PMC pallets secured
+                  </span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">05:15 UTC</span>
+            </li>
+            <li class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Cold-Chain Acceptance &amp; Customs Cleared
+                  </span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    KQ Cargo Perishable Centre • Pre-cooled to +2.4°C
+                  </span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">03:40 UTC</span>
+            </li>
+          </ol>
+        </section>
+
+        <section
+          class="lg:col-span-5 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5"
+        >
+          <h3
+            class="font-headline text-title-lg text-light-on-surface border-b border-light-outline-variant pb-3"
+            data-design-text-token="title-lg"
+          >
+            Commodity &amp; Manifest Summary
+          </h3>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Commodity</span>
+              <span id="trk-commodity" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                Fresh Cut Flowers (PER)
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Handling Code</span>
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">PER / COL / PRI</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Charter Value</span>
+              <span
+                id="trk-value"
+                class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums"
+                data-design-text-token="mono-md"
+              >
+                USD 148,200
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Expanded Footer -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-14 mt-12">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+          Kenya Airways Cargo — SkyQuote
+        </span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+          Automated freighter charter quotation, route scenario modelling, and shipment visibility built for the Kenya Airways Innovation
+          Challenge 2026.
+        </p>
+        <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">innovation@kenya-airways.com</span>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Platform</span>
+        <a routerLink="/" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">SkyQuote Overview</a>
+        <a routerLink="/charter-request" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Booking Calculator
+        </a>
+        <a routerLink="/shipments" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          Shipment Tracker
+        </a>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Primary Freighter Corridors</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → LHR • AMS • FRA • CDG
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → DXB • SHJ • BOM • HKG • CAN
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          NBO → JNB • LOS • DAR • EBB
+        </span>
+      </div>
+    </div>
+  </footer>
+</div>
