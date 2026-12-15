@@ -1,0 +1,18 @@
+// =======================================
+//   List of variables for Preset color
+// =======================================
+
+$preset-colors: (
+  preset-1: (
+    body: #ffffff,
+    primary: #c8102e,
+    primary-dark: #9e001f,
+    secondary: #005468,
+    secondary-dark: #003543
+  )
+);
+$dark-preset-colors: (
+  preset-1: (
+    body: #111
+  )
+);
