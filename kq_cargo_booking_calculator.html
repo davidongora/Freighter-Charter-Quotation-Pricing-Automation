@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KQ Cargo — Booking Calculator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'kq-crimson': '#C8102E',
+        'kq-beacon': '#FF4D4F',
+        'success': '#157F3C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#C8102E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E001F',
+        'light-on-primary-container': '#FFDAD8',
+        'light-secondary': '#A5393C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE1E0',
+        'light-on-secondary-container': '#73121B',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DDF5FF',
+        'light-on-tertiary-container': '#003543',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#281717',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F5E6E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF6F6',
+        'light-surface-container': '#FFECEB',
+        'light-surface-container-high': '#FFE1E0',
+        'light-surface-container-highest': '#FBDBDA',
+        'light-on-surface': '#281717',
+        'light-surface-variant': '#FFF0EF',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'light-inverse-surface': '#281717',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#FFB3B1',
+        'dark-on-secondary': '#660613',
+        'dark-secondary-container': '#882329',
+        'dark-on-secondary-container': '#FF9E9C',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#006E87',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F0F0F',
+        'dark-on-background': '#FBDBDA',
+        'dark-surface': '#1F0F0F',
+        'dark-surface-dim': '#1F0F0F',
+        'dark-surface-bright': '#483434',
+        'dark-surface-container-lowest': '#190A0A',
+        'dark-surface-container-low': '#281717',
+        'dark-surface-container': '#2C1B1B',
+        'dark-surface-container-high': '#382525',
+        'dark-surface-container-highest': '#43302F',
+        'dark-on-surface': '#FBDBDA',
+        'dark-surface-variant': '#5C403F',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+        'dark-inverse-surface': '#FBDBDA',
+        'dark-inverse-on-surface': '#3F2C2B',
+        'dark-inverse-primary': '#BF0229',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'beacon-pulse': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'beacon-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'beacon-pulse': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6">
+      <a href="../kq-skyquote-landing/SkyQuoteLanding.html" class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+        <span class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight truncate" data-design-text-token="title-md">Kenya Airways Cargo</span>
+          <span class="font-mono text-mono-sm text-light-primary truncate" data-design-text-token="mono-sm">SKYQUOTE ENGINE</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+        <a href="../kq-skyquote-landing/SkyQuoteLanding.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Overview</a>
+        <a href="../kq-booking-calculator/BookingCalculator.html" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">Booking Calculator</a>
+        <a href="../kq-shipment-tracker/ShipmentTracker.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Shipment Tracker</a>
+        <a href="../kq-approval-governance/ApprovalGovernance.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Governance</a>
+        <a href="../kq-commercial-analytics/CommercialAnalytics.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Analytics</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- COMPONENT: button-primary -->
+        <a href="#quote-summary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="label-lg">Generate Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12 lg:py-16">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+      <!-- Page Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">Charter &amp; Capacity Pricing</span>
+          <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+            KQ Cargo Booking Calculator
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Configure route sectors, freighter type, commodity handling, and target commercial margin to generate an instant charter quotation.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+            Jet A-1 Index: USD 2.74 / gal
+          </span>
+        </div>
+      </div>
+
+      <!-- Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Charter & Cargo Inputs -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Section 1: Route & Aircraft -->
+          <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Route &amp; Aircraft</h2>
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">SECTOR CONFIG</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="calc-origin" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Origin Hub</label>
+                <select id="calc-origin" class="rounded-DEFAULT border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="NBO">NBO — Nairobi (JKIA)</option>
+                  <option value="JNB">JNB — Johannesburg (OR Tambo)</option>
+                  <option value="DXB">DXB — Dubai (Al Maktoum)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="calc-dest" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Destination Airport</label>
+                <select id="calc-dest" class="rounded-DEFAULT border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="LHR">LHR — London Heathrow (6,840 km)</option>
+                  <option value="AMS">AMS — Amsterdam Schiphol (6,670 km)</option>
+                  <option value="FRA">FRA — Frankfurt CargoCity (6,310 km)</option>
+                  <option value="CDG">CDG — Paris Charles de Gaulle (6,480 km)</option>
+                  <option value="DXB">DXB — Dubai Al Maktoum (3,560 km)</option>
+                  <option value="HKG">HKG — Hong Kong Chek Lap Kok (8,790 km)</option>
+                  <option value="BOM">BOM — Mumbai Chhatrapati (4,530 km)</option>
+                  <option value="LOS">LOS — Lagos Murtala (3,820 km)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="calc-aircraft" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Freighter Aircraft</label>
+                <select id="calc-aircraft" class="rounded-DEFAULT border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="B737-800F">Boeing 737-800F (Max 23.9 t)</option>
+                  <option value="B787-8">Boeing 787-8 Widebody (Max 45.0 t)</option>
+                  <option value="B737-300F">Boeing 737-300F Regional (Max 19.5 t)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="calc-type" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Charter Type</label>
+                <select id="calc-type" class="rounded-DEFAULT border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="oneway">One-Way Ad-Hoc Charter</option>
+                  <option value="roundtrip">Round-Trip Rotation (1.82x)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Cargo & Handling -->
+          <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Payload &amp; Special Handling</h2>
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">ULD &amp; COMMODITY</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="calc-commodity" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Commodity Class</label>
+                <select id="calc-commodity" class="rounded-DEFAULT border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="general">General Air Freight</option>
+                  <option value="perishables">Fresh Perishables / Cut Flowers (+Cold Chain)</option>
+                  <option value="pharma">Pharmaceuticals CEIV (+Temp Control)</option>
+                  <option value="industrial">Heavy Industrial / Energy Equipment</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="calc-ulds" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ULD Pallet Positions</label>
+                <input id="calc-ulds" type="number" min="1" max="16" value="10" class="rounded-DEFAULT border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <label for="calc-weight" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Chargeable Payload Weight</label>
+                <span id="calc-weight-label" class="font-mono text-mono-md text-light-primary font-semibold tabular-nums" data-design-text-token="mono-md">20,500 kg (85.8%)</span>
+              </div>
+              <input id="calc-weight" type="range" min="5000" max="45000" step="500" value="20500" class="w-full accent-light-primary cursor-pointer">
+            </div>
+          </section>
+
+          <!-- Section 3: Commercial Margin & Governance -->
+          <section class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. Commercial Margin &amp; Rules</h2>
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">GOVERNANCE</span>
+            </header>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <label for="calc-margin" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Target Net Margin</label>
+                <span id="calc-margin-label" class="font-mono text-mono-md text-light-primary font-semibold tabular-nums" data-design-text-token="mono-md">19.0%</span>
+              </div>
+              <input id="calc-margin" type="range" min="12" max="30" step="0.5" value="19" class="w-full accent-light-primary cursor-pointer">
+              <p id="calc-governance-note" class="font-body text-body-sm text-success" data-design-text-token="body-sm">
+                Meets KQ Commercial Floor (15.0% minimum) — Auto-approval eligible.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Live Itemized Quote Summary -->
+        <aside id="quote-summary" class="lg:col-span-5 flex flex-col gap-6 p-6 sm:p-8 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg">
+          <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+            <div>
+              <span class="font-mono text-mono-sm text-light-primary uppercase" data-design-text-token="mono-sm">Live Quotation Sheet</span>
+              <h2 id="calc-route-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">NBO → LHR</h2>
+            </div>
+            <span id="calc-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">
+              Floor Approved
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Jet A-1 Fuel &amp; Reserves</span>
+              <span id="out-fuel" class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">USD 48,400</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Airport, Landing &amp; Handling</span>
+              <span id="out-handling" class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">USD 18,900</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Overflight &amp; Navigation</span>
+              <span id="out-nav" class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">USD 14,200</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Crew, Ops &amp; Permits</span>
+              <span id="out-crew" class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">USD 12,100</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Special Commodity Handling</span>
+              <span id="out-special" class="font-mono text-mono-md text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">USD 0</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-md bg-light-primary text-light-on-primary flex flex-col gap-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">Total Charter Quote</span>
+              <span id="out-rate-per-kg" class="font-mono text-mono-sm opacity-90 tabular-nums" data-design-text-token="mono-sm">USD 5.64 / kg</span>
+            </div>
+            <div id="out-total" class="font-display text-display-md-mobile md:text-display-md tabular-nums" data-design-text-token="display-md">USD 115,556</div>
+            <div class="flex items-center justify-between pt-2 border-t border-light-on-primary/20">
+              <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">Projected Margin Contribution</span>
+              <span id="out-profit" class="font-mono text-mono-md font-semibold tabular-nums" data-design-text-token="mono-md">USD 21,956</span>
+            </div>
+          </div>
+
+          <button id="issue-quote-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-on-surface text-light-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg">Issue Customer-Ready Quote</span>
+          </button>
+
+          <div id="quote-issued-banner" class="hidden p-4 rounded-md bg-light-surface-container border border-light-primary flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-primary font-semibold" data-design-text-token="mono-sm">QUOTE #KQ-CH-2026-8419 ISSUED</span>
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+              Logged to commercial audit trail. Valid for 48 hours.
+            </span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Expanded Footer -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-14 mt-12">
+    <div class="max-w-12xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kenya Airways Cargo — SkyQuote</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+          Automated freighter charter quotation, route scenario modelling, and shipment visibility built for the Kenya Airways Innovation Challenge 2026.
+        </p>
+        <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">innovation@kenya-airways.com</span>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Platform</span>
+        <a href="../kq-skyquote-landing/SkyQuoteLanding.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">SkyQuote Overview</a>
+        <a href="../kq-booking-calculator/BookingCalculator.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Booking Calculator</a>
+        <a href="../kq-shipment-tracker/ShipmentTracker.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Shipment Tracker</a>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Primary Freighter Corridors</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">NBO → LHR • AMS • FRA • CDG</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">NBO → DXB • SHJ • BOM • HKG • CAN</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">NBO → JNB • LOS • DAR • EBB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const destCosts = {
+        LHR: { fuel: 48400, handling: 18900, nav: 14200, crew: 12100 },
+        AMS: { fuel: 46800, handling: 17600, nav: 13800, crew: 11800 },
+        FRA: { fuel: 44900, handling: 17200, nav: 13200, crew: 11400 },
+        CDG: { fuel: 46100, handling: 18100, nav: 13500, crew: 11600 },
+        DXB: { fuel: 26400, handling: 12400, nav: 8100, crew: 7900 },
+        HKG: { fuel: 62500, handling: 22400, nav: 18600, crew: 15400 },
+        BOM: { fuel: 33200, handling: 14100, nav: 9800, crew: 8900 },
+        LOS: { fuel: 28900, handling: 13600, nav: 8900, crew: 8400 }
+      };
+
+      const originEl = document.getElementById('calc-origin');
+      const destEl = document.getElementById('calc-dest');
+      const aircraftEl = document.getElementById('calc-aircraft');
+      const typeEl = document.getElementById('calc-type');
+      const commodityEl = document.getElementById('calc-commodity');
+      const weightEl = document.getElementById('calc-weight');
+      const marginEl = document.getElementById('calc-margin');
+
+      function fmt(n) {
+        return 'USD ' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function recalc() {
+        const orig = originEl.value;
+        const dest = destEl.value;
+        const ac = aircraftEl.value;
+        const tripMult = typeEl.value === 'roundtrip' ? 1.82 : 1.0;
+        const comm = commodityEl.value;
+        const weight = Number(weightEl.value);
+        const marginPct = Number(marginEl.value);
+
+        const maxKg = ac === 'B787-8' ? 45000 : (ac === 'B737-300F' ? 19500 : 23900);
+        const clampedWeight = Math.min(weight, maxKg);
+        const utilPct = ((clampedWeight / maxKg) * 100).toFixed(1);
+
+        document.getElementById('calc-weight-label').textContent = `${clampedWeight.toLocaleString('en-US')} kg (${utilPct}%)`;
+        document.getElementById('calc-margin-label').textContent = `${marginPct.toFixed(1)}%`;
+        document.getElementById('calc-route-heading').textContent = `${orig} → ${dest}`;
+
+        const base = destCosts[dest] || destCosts.LHR;
+        const acMult = ac === 'B787-8' ? 1.45 : (ac === 'B737-300F' ? 0.88 : 1.0);
+        const weightMult = 0.88 + (clampedWeight / maxKg) * 0.22;
+
+        const fuel = base.fuel * acMult * weightMult * tripMult;
+        const handling = base.handling * acMult * tripMult;
+        const nav = base.nav * (ac === 'B787-8' ? 1.2 : 1.0) * tripMult;
+        const crew = base.crew * tripMult;
+        const special = comm === 'perishables' ? 4200 : (comm === 'pharma' ? 6800 : (comm === 'industrial' ? 3500 : 0));
+
+        const totalCost = fuel + handling + nav + crew + special;
+        const totalQuote = totalCost / (1 - marginPct / 100);
+        const profit = totalQuote - totalCost;
+        const ratePerKg = totalQuote / clampedWeight;
+
+        document.getElementById('out-fuel').textContent = fmt(fuel);
+        document.getElementById('out-handling').textContent = fmt(handling);
+        document.getElementById('out-nav').textContent = fmt(nav);
+        document.getElementById('out-crew').textContent = fmt(crew);
+        document.getElementById('out-special').textContent = fmt(special);
+        document.getElementById('out-total').textContent = fmt(totalQuote);
+        document.getElementById('out-profit').textContent = fmt(profit);
+        document.getElementById('out-rate-per-kg').textContent = `USD ${ratePerKg.toFixed(2)} / kg`;
+
+        const pill = document.getElementById('calc-status-pill');
+        const note = document.getElementById('calc-governance-note');
+        if (marginPct >= 15) {
+          pill.textContent = 'Floor Approved';
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm';
+          note.textContent = 'Meets KQ Commercial Floor (15.0% minimum) — Auto-approval eligible.';
+          note.className = 'font-body text-body-sm text-success';
+        } else {
+          pill.textContent = 'VP Sign-Off Req.';
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning text-on-warning font-label text-label-sm';
+          note.textContent = 'Below 15.0% Commercial Floor — Commercial Director approval required.';
+          note.className = 'font-body text-body-sm text-warning';
+        }
+      }
+
+      [originEl, destEl, aircraftEl, typeEl, commodityEl, weightEl, marginEl].forEach(el => {
+        el.addEventListener('change', recalc);
+        el.addEventListener('input', recalc);
+      });
+
+      document.getElementById('issue-quote-btn').addEventListener('click', function () {
+        document.getElementById('quote-issued-banner').classList.remove('hidden');
+      });
+
+      recalc();
+    })();
+  </script>
+
+
+</body></html>
